@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warren Buffett Trading Wisdom Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c5530 0%, #1a4f5c 50%, #0f2027 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.08)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.06)"/><circle cx="90" cy="90" r="2.5" fill="rgba(255,255,255,0.04)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .buffett-icon {
+            font-size: 4em;
+            margin-bottom: 10px;
+            display: block;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            font-style: italic;
+            color: #e0e0e0;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideIn 0.6s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes slideIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .quote-number {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #2c5530;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .quote-text {
+            font-size: 1.4em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote-text::before {
+            content: '"';
+            font-size: 3em;
+            position: absolute;
+            left: -20px;
+            top: -10px;
+            color: rgba(255, 215, 0, 0.3);
+            font-family: Georgia, serif;
+        }
+
+        .quote-text::after {
+            content: '"';
+            font-size: 3em;
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            color: rgba(255, 215, 0, 0.3);
+            font-family: Georgia, serif;
+        }
+
+        .warren-signature {
+            font-size: 1em;
+            color: #ffd700;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .lesson {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 1em;
+            text-align: left;
+            color: #f0f0f0;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+        }
+
+        .restart-btn {
+            background: linear-gradient(45deg, #ff9800, #f57c00);
+        }
+
+        .progress {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            height: 12px;
+            margin: 25px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            height: 100%;
+            width: 0%;
+            transition: width 0.8s ease;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            margin-top: 15px;
+            font-size: 1em;
+            opacity: 0.9;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .completion-message {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 25px 0;
+            animation: celebration 1s ease-out;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        @keyframes celebration {
+            0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .wisdom-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #2c5530;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="buffett-icon">🎩</div>
+        <h1>Warren Buffett Wisdom</h1>
+        <p class="subtitle">"The Oracle of Omaha's" Trading & Investment Insights</p>
+        
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">Quote 1 of 24</div>
+        
+        <div class="quiz-card" id="quizCard">
+            <div class="quote-number" id="quoteNumber">1</div>
+            <div class="wisdom-badge">Investment Rule #1</div>
+            <div class="quote-text" id="quoteText">The first rule of an investment is don't lose money. And the second rule of an investment is don't forget the first rule.</div>
+            <div class="warren-signature">— Warren Buffett</div>
+            
+            <div class="lesson" id="lessonText">
+                Capital preservation should always be your top priority. Focus on protecting your downside before chasing upside potential.
+            </div>
+            
+            <div class="buttons">
+                <button onclick="markAsLearned()">💡 Wisdom Absorbed!</button>
+                <button class="next-btn" onclick="nextQuote()">Next Quote →</button>
+            </div>
+        </div>
+        
+        <div class="completion-message hidden" id="completionMessage">
+            <h2>🎉 Congratulations, Wise Investor!</h2>
+            <p>You've absorbed all 24 pieces of Warren Buffett's timeless wisdom!</p>
+            <p>Apply these principles and invest like the Oracle of Omaha.</p>
+            <div style="margin-top: 25px;">
+                <button class="restart-btn" onclick="restartQuiz()">Review Wisdom Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const buffettQuotes = [
+            {
+                quote: "The first rule of an investment is don't lose money. And the second rule of an investment is don't forget the first rule.",
+                lesson: "Capital preservation should always be your top priority. Focus on protecting your downside before chasing upside potential.",
+                category: "Investment Rule #1"
+            },
+            {
+                quote: "Be fearful when others are greedy and greedy when others are fearful.",
+                lesson: "Contrarian thinking is essential. The best opportunities often arise when others are panicking, and danger lurks when everyone is euphoric.",
+                category: "Market Psychology"
+            },
+            {
+                quote: "The stock market is designed to transfer money from the Active to the Patient.",
+                lesson: "Frequent trading and market timing usually destroy returns. Patience and long-term thinking are your greatest allies.",
+                category: "Patience Principle"
+            },
+            {
+                quote: "Only when the tide goes out do you discover who's been swimming naked.",
+                lesson: "Market downturns reveal which companies have solid fundamentals versus those operating on hype or excessive leverage.",
+                category: "Market Reality"
+            },
+            {
+                quote: "Price is what you pay. Value is what you get.",
+                lesson: "Never confuse a stock's price with its intrinsic value. Focus on what the business is truly worth, not what others are willing to pay.",
+                category: "Value Investing"
+            },
+            {
+                quote: "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
+                lesson: "Quality businesses with competitive advantages are worth paying reasonable prices for, rather than bargain hunting for mediocre companies.",
+                category: "Quality Focus"
+            },
+            {
+                quote: "Our favorite holding period is forever.",
+                lesson: "Think like a business owner, not a stock trader. The best investments are those you can hold indefinitely.",
+                category: "Long-term Thinking"
+            },
+            {
+                quote: "Diversification is protection against ignorance. It makes little sense if you know what you are doing.",
+                lesson: "Deep knowledge of fewer investments often beats shallow knowledge of many. Focus on your circle of competence.",
+                category: "Focused Investing"
+            },
+            {
+                quote: "The most important quality for an investor is temperament, not intellect.",
+                lesson: "Emotional discipline matters more than raw intelligence. Control your emotions and stick to your principles.",
+                category: "Investment Temperament"
+            },
+            {
+                quote: "Someone's sitting in the shade today because someone planted a tree a long time ago.",
+                lesson: "The best investment returns come from decisions made years ago. Start investing early and think long-term.",
+                category: "Long-term Benefits"
+            },
+            {
+                quote: "Risk comes from not knowing what you're doing.",
+                lesson: "True risk isn't market volatility—it's investing in businesses you don't understand. Knowledge reduces risk.",
+                category: "Risk Management"
+            },
+            {
+                quote: "Never invest in a business you cannot understand.",
+                lesson: "Stay within your circle of competence. If you can't explain how a company makes money, don't invest in it.",
+                category: "Circle of Competence"
+            },
+            {
+                quote: "In the business world, the rearview mirror is always clearer than the windshield.",
+                lesson: "Predicting the future is impossible, but understanding business fundamentals helps you make better decisions.",
+                category: "Future Uncertainty"
+            },
+            {
+                quote: "The investor of today does not profit from yesterday's growth.",
+                lesson: "Past performance doesn't guarantee future results. Focus on future potential, not historical success.",
+                category: "Forward Looking"
+            },
+            {
+                quote: "Chains of habit are too light to be felt until they are too heavy to be broken.",
+                lesson: "Develop good investment habits early. Bad trading habits compound over time and become harder to break.",
+                category: "Good Habits"
+            },
+            {
+                quote: "You only have to do a very few things right in your life so long as you don't do too many things wrong.",
+                lesson: "Investment success doesn't require perfection. Avoid major mistakes and make a few great decisions.",
+                category: "Simplicity"
+            },
+            {
+                quote: "Wide diversification is only required when investors do not understand what they are doing.",
+                lesson: "If you thoroughly understand your investments, concentrated positions in great businesses often outperform broad diversification.",
+                category: "Concentration vs Diversification"
+            },
+            {
+                quote: "The stock market serves as a relocation center at which money is moved from the active to the patient.",
+                lesson: "Hyperactive trading typically leads to poor returns. Patient investors consistently outperform frequent traders.",
+                category: "Trading vs Investing"
+            },
+            {
+                quote: "Buy a stock the way you would buy a house. Understand and like it such that you'd be content to own it in the absence of any market.",
+                lesson: "Invest in businesses you'd be happy to own even if the stock market closed for years. Focus on business quality, not stock prices.",
+                category: "Business Owner Mindset"
+            },
+            {
+                quote: "The key to investing is not assessing how much an industry is going to affect society, but rather determining the competitive advantage of any given company.",
+                lesson: "Don't just invest in trendy industries. Find companies with sustainable competitive advantages regardless of the sector.",
+                category: "Competitive Advantage"
+            },
+            {
+                quote: "If you aren't thinking about owning a stock for 10 years, don't even think about owning it for 10 minutes.",
+                lesson: "Short-term trading mentality leads to poor decisions. Only invest in companies you'd confidently hold for a decade.",
+                category: "Investment Time Horizon"
+            },
+            {
+                quote: "The difference between successful people and really successful people is that really successful people say no to almost everything.",
+                lesson: "Investment opportunities are abundant, but great ones are rare. Be extremely selective and patient for the right opportunities.",
+                category: "Selectivity"
+            },
+            {
+                quote: "An investor should act as though he had a lifetime decision card with just twenty punches on it.",
+                lesson: "Treat each investment decision as precious. Make fewer, better decisions rather than constantly trading.",
+                category: "Decision Quality"
+            },
+            {
+                quote: "The most important thing to do if you find yourself in a hole is to stop digging.",
+                lesson: "When an investment goes wrong, don't throw good money after bad. Cut losses quickly and learn from mistakes.",
+                category: "Loss Management"
+            }
+        ];
+
+        let currentQuote = 0;
+        let learnedCount = 0;
+
+        function updateDisplay() {
+            const quote = buffettQuotes[currentQuote];
+            document.getElementById('quoteNumber').textContent = currentQuote + 1;
+            document.getElementById('quoteText').textContent = quote.quote;
+            document.getElementById('lessonText').textContent = quote.lesson;
+            document.querySelector('.wisdom-badge').textContent = quote.category;
+            document.getElementById('progressText').textContent = `Quote ${currentQuote + 1} of 24`;
+            
+            const progress = ((currentQuote + 1) / 24) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function markAsLearned() {
+            learnedCount++;
+            const button = event.target;
+            button.style.background = 'linear-gradient(45deg, #FFD700, #FFA500)';
+            button.innerHTML = '✨ Wisdom Absorbed!';
+            button.style.transform = 'scale(1.1)';
+            
+            // Create sparkle effect
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.innerHTML = '✨';
+                    sparkle.style.position = 'absolute';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.pointerEvents = 'none';
+                    sparkle.style.animation = 'sparkle 1s ease-out forwards';
+                    document.querySelector('.quiz-card').appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1000);
+                }, i * 100);
+            }
+            
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 300);
+        }
+
+        function nextQuote() {
+            if (currentQuote < 23) {
+                currentQuote++;
+                
+                // Animation effect
+                const card = document.getElementById('quizCard');
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(-20px)';
+                
+                setTimeout(() => {
+                    updateDisplay();
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 400);
+                
+                // Reset the wisdom button
+                setTimeout(() => {
+                    const buttons = document.querySelectorAll('button');
+                    buttons[0].style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+                    buttons[0].innerHTML = '💡 Wisdom Absorbed!';
+                }, 400);
+            } else {
+                // Quiz completed
+                document.getElementById('quizCard').classList.add('hidden');
+                document.getElementById('completionMessage').classList.remove('hidden');
+            }
+        }
+
+        function restartQuiz() {
+            currentQuote = 0;
+            learnedCount = 0;
+            document.getElementById('quizCard').classList.remove('hidden');
+            document.getElementById('completionMessage').classList.add('hidden');
+            updateDisplay();
+        }
+
+        // Add sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkle {
+                0% { transform: scale(0) rotate(0deg); opacity: 1; }
+                50% { transform: scale(1) rotate(180deg); opacity: 0.8; }
+                100% { transform: scale(0) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the quiz
+        updateDisplay();
+    </script>
+</body>
+</html>
